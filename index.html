@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LENIENCE | لينينس - للريادة الرقمية</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* =========================================
+           نظام التصميم (Design System)
+           ========================================= */
+        :root {
+            /* الألوان الأساسية */
+            --bg-deep: #020617;       /* كحلي ليلي عميق جداً للخلفية */
+            --bg-card: #0f172a;       /* لون الكروت */
+            --primary: #3b82f6;       /* أزرق حيوي للعناصر التقنية */
+            --accent: #fbbf24;        /* الذهبي المميز للهوية */
+            
+            /* تأثيرات الإضاءة */
+            --glow-primary: rgba(59, 130, 246, 0.5);
+            --glow-accent: rgba(251, 191, 36, 0.4);
+            
+            /* النصوص */
+            --text-light: #f8fafc;
+            --text-gray: #94a3b8;
+            
+            /* حدود ناعمة */
+            --border-glass: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        
+        body { 
+            font-family: 'Tajawal', sans-serif; 
+            background-color: var(--bg-deep); 
+            color: var(--text-light); 
+            line-height: 1.7; 
+            overflow-x: hidden; 
+        }
+
+        h1, h2, h3, h4 { color: var(--text-light); font-weight: 700; line-height: 1.3; }
+        p { color: var(--text-gray); font-size: 1.05rem; margin-bottom: 20px; }
+        a { text-decoration: none; transition: 0.3s ease; }
+        ul { list-style: none; }
+
+        /* =========================================
+           Header & Nav
+           ========================================= */
+        header {
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(15px);
+            position: fixed; width: 100%; top: 0; z-index: 1000;
+            border-bottom: 1px solid var(--border-glass);
+        }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 25px; }
+        nav { display: flex; justify-content: space-between; align-items: center; height: 90px; }
+        
+        .logo { font-size: 28px; font-weight: 800; color: #fff; display: flex; align-items: center; gap: 10px; letter-spacing: 1px; }
+        .logo i { color: var(--accent); filter: drop-shadow(0 0 10px var(--glow-accent)); }
+        
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a { color: var(--text-gray); font-weight: 500; font-size: 0.95rem; position: relative; }
+        .nav-links a:hover, .nav-links a.active { color: var(--accent); }
+        .nav-links a::after {
+            content: ''; position: absolute; bottom: -5px; right: 0; width: 0; height: 2px;
+            background: var(--accent); transition: 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        
+        .btn-main {
+            background: linear-gradient(135deg, var(--accent) 0%, #d97706 100%);
+            color: #000; padding: 12px 30px; border-radius: 50px; font-weight: 700;
+            box-shadow: 0 4px 20px var(--glow-accent); position: relative; overflow: hidden;
+        }
+        .btn-main::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+        }
+        .btn-main:hover::before { left: 100%; }
+        .btn-main:hover { transform: translateY(-2px); box-shadow: 0 8px 30px var(--glow-accent); }
+
+        /* =========================================
+           Hero Section
+           ========================================= */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center;
+            background: radial-gradient(circle at top right, #1e293b 0%, var(--bg-deep) 60%);
+            position: relative; padding-top: 80px; overflow: hidden;
+        }
+
+        /* خلفية شبكية متحركة */
+        .hero-bg-grid {
+            position: absolute; width: 100%; height: 100%; top: 0; left: 0;
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            mask-image: radial-gradient(circle at center, black 40%, transparent 100%);
+            z-index: 1;
+        }
+
+        /* كرات مضيئة للخلفية */
+        .glow-spot {
+            position: absolute; border-radius: 50%; filter: blur(100px); z-index: 0; opacity: 0.4;
+        }
+        .spot-1 { width: 500px; height: 500px; background: var(--primary); top: -10%; right: -10%; animation: pulse 8s infinite alternate; }
+        .spot-2 { width: 400px; height: 400px; background: var(--accent); bottom: -10%; left: -10%; animation: pulse 8s infinite alternate-reverse; opacity: 0.2; }
+
+        @keyframes pulse { 0% { transform: scale(1); } 100% { transform: scale(1.1); } }
+
+        .hero-content {
+            display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 60px; align-items: center; position: relative; z-index: 2;
+        }
+
+        .hero-text h1 { font-size: 4rem; margin-bottom: 20px; line-height: 1.2; }
+        .hero-text h1 span {
+            background: linear-gradient(to right, #fff, var(--accent));
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+        }
+        
+        .hero-text p {
+            font-size: 1.2rem; max-width: 90%; margin-bottom: 40px;
+            border-right: 4px solid var(--accent); padding-right: 20px;
+        }
+
+        /* --- الصندوق العائم (3D Card) --- */
+        .hero-card-container {
+            perspective: 1000px;
+            display: flex; justify-content: center;
+        }
+
+        .hero-card {
+            width: 100%; max-width: 500px;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transform-style: preserve-3d;
+            transform: rotateY(-5deg) rotateX(5deg);
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s;
+            position: relative;
+        }
+
+        .hero-card-container:hover .hero-card {
+            transform: rotateY(0deg) rotateX(0deg) translateY(-10px);
+            box-shadow: 0 30px 60px -12px rgba(251, 191, 36, 0.15);
+            border-color: rgba(251, 191, 36, 0.3);
+        }
+
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 40px; }
+        .fingerprint-icon { font-size: 45px; color: rgba(255,255,255,0.1); transition: 0.3s; }
+        .hero-card:hover .fingerprint-icon { color: var(--accent); opacity: 0.8; }
+        
+        .card-labels { text-align: left; }
+        .card-labels h3 { font-size: 1.2rem; margin-bottom: 5px; color: #fff; }
+        .card-labels span { font-size: 0.8rem; color: var(--text-gray); letter-spacing: 1px; text-transform: uppercase; }
+
+        .inner-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 30px; }
+        .mini-card {
+            background: rgba(255,255,255,0.05); padding: 20px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.05);
+            text-align: center; transition: 0.3s;
+        }
+        .mini-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-3px); }
+        .mini-card i { font-size: 1.5rem; color: var(--accent); margin-bottom: 10px; display: block; }
+        .mini-card span { font-size: 0.9rem; font-weight: 700; color: #fff; }
+
+        .card-footer {
+            border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;
+            display: flex; justify-content: space-between; font-size: 0.9rem; color: var(--text-gray);
+        }
+        .card-footer i { color: var(--accent); margin-left: 5px; }
+
+        /* =========================================
+           Common Sections
+           ========================================= */
+        .section-padding { padding: 120px 0; position: relative; }
+        
+        .section-header { text-align: center; margin-bottom: 80px; max-width: 800px; margin-inline: auto; }
+        .section-header h2 { font-size: 2.8rem; margin-bottom: 15px; position: relative; display: inline-block; }
+        .section-header h2::after {
+            content: ''; display: block; width: 80px; height: 4px; background: var(--accent);
+            margin: 20px auto 0; border-radius: 2px; box-shadow: 0 0 10px var(--glow-accent);
+        }
+
+        /* About Section */
+        .about-container {
+            background: linear-gradient(145deg, #0f172a, #1e293b);
+            border: 1px solid var(--border-glass); border-radius: 24px; padding: 60px;
+            display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center;
+        }
+        .about-text p { font-size: 1.1rem; line-height: 1.8; color: #cbd5e1; }
+        
+        .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+        .stat-box {
+            background: rgba(0,0,0,0.2); padding: 25px; border-radius: 16px; text-align: center;
+            border: 1px solid transparent; transition: 0.3s;
+        }
+        .stat-box:hover { border-color: var(--primary); transform: translateY(-5px); background: rgba(59, 130, 246, 0.1); }
+        .stat-box i { font-size: 2rem; color: var(--primary); margin-bottom: 10px; }
+        .stat-box h4 { font-size: 1.5rem; margin-bottom: 5px; color: #fff; }
+
+        /* Services */
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 30px; }
+        
+        .service-card {
+            background: #0f172a;
+            padding: 40px; border-radius: 20px; position: relative; overflow: hidden;
+            border: 1px solid var(--border-glass); transition: 0.4s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+        }
+        
+        .service-card::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.05), transparent 60%);
+            opacity: 0; transition: 0.4s; z-index: 0;
+        }
+        .service-card:hover::before { opacity: 1; }
+
+        .service-icon {
+            width: 70px; height: 70px; background: rgba(255,255,255,0.05); border-radius: 16px;
+            display: flex; align-items: center; justify-content: center; font-size: 30px; color: var(--accent);
+            margin-bottom: 30px; transition: 0.4s; position: relative; z-index: 1;
+        }
+        .service-card:hover .service-icon { background: var(--accent); color: #000; box-shadow: 0 0 20px var(--glow-accent); }
+
+        .service-content { position: relative; z-index: 1; }
+        .service-content h3 { font-size: 1.5rem; margin-bottom: 15px; }
+        .service-list li {
+            position: relative; padding-right: 25px; margin-bottom: 12px; font-size: 0.95rem; color: #94a3b8;
+            border-bottom: 1px dashed rgba(255,255,255,0.1); padding-bottom: 10px;
+        }
+        .service-list li:last-child { border: none; }
+        .service-list li::before {
+            content: '\f104'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+            position: absolute; right: 0; color: var(--primary);
+        }
+
+        /* Tech Section */
+        .tech-section { background: #0b1120; }
+        .tech-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 40px; }
+        
+        .tech-card {
+            background: rgba(255,255,255,0.02); border: 1px solid var(--border-glass);
+            padding: 35px; border-radius: 20px; transition: 0.3s;
+        }
+        .tech-card:hover { border-color: var(--primary); background: rgba(59, 130, 246, 0.05); }
+        .tech-card h4 { display: flex; align-items: center; gap: 15px; margin-bottom: 25px; color: var(--primary); font-size: 1.3rem; }
+        
+        .tech-tags { display: flex; flex-wrap: wrap; gap: 12px; }
+        .tech-tag {
+            background: rgba(255,255,255,0.05); padding: 8px 16px; border-radius: 8px;
+            font-size: 0.9rem; color: #cbd5e1; border: 1px solid transparent; transition: 0.3s;
+        }
+        .tech-tag:hover {
+            background: var(--primary); color: #fff; border-color: var(--primary);
+            box-shadow: 0 0 15px var(--glow-primary); transform: translateY(-2px);
+        }
+
+        /* Features */
+        .features-wrapper { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 30px; }
+        .feature-item {
+            text-align: center; padding: 40px 20px; background: rgba(255,255,255,0.02);
+            border-radius: 20px; border: 1px solid transparent; transition: 0.3s;
+        }
+        .feature-item:hover { border-color: var(--accent); background: linear-gradient(to bottom, rgba(255,255,255,0.05), transparent); }
+        .feature-item i { font-size: 40px; color: var(--accent); margin-bottom: 25px; display: inline-block; }
+
+        /* Contact */
+        .contact-section { background: linear-gradient(to top, #020617, #0f172a); }
+        .contact-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 50px; }
+        
+        .contact-info-card {
+            background: rgba(255,255,255,0.03); padding: 30px; border-radius: 20px;
+            display: flex; align-items: center; gap: 20px; margin-bottom: 20px;
+            border: 1px solid var(--border-glass); transition: 0.3s;
+        }
+        .contact-info-card:hover { transform: translateX(-10px); border-color: var(--primary); }
+        .icon-box {
+            width: 50px; height: 50px; background: var(--primary); color: #fff;
+            border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+        }
+
+        .contact-form {
+            background: #0f172a; padding: 50px; border-radius: 24px; border: 1px solid var(--border-glass);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+        .form-control {
+            width: 100%; padding: 18px; background: #020617; border: 1px solid #334155;
+            border-radius: 12px; color: #fff; margin-bottom: 20px; transition: 0.3s;
+        }
+        .form-control:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.1); }
+
+        footer { background: #000; padding: 50px 0; text-align: center; border-top: 1px solid #1e293b; }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-content, .about-container, .contact-grid, .tech-grid { grid-template-columns: 1fr; }
+            .hero { text-align: center; padding-top: 120px; }
+            .hero-text p { border: none; margin: 0 auto 40px; }
+            .hero-card-container { margin-top: 50px; }
+            .nav-links { display: none; }
+        }
+        
+        /* Animations */
+        .fade-up { opacity: 0; transform: translateY(40px); transition: 0.8s; }
+        .fade-up.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo"><i class="fa-solid fa-cube"></i> LENIENCE</div>
+                <ul class="nav-links">
+                    <li><a href="#home" class="active">الرئيسية</a></li>
+                    <li><a href="#about">من نحن</a></li>
+                    <li><a href="#services">خدماتنا</a></li>
+                    <li><a href="#tech">التقنيات</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+                <a href="#contact" class="btn-main">اطلب عرض سعر</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-bg-grid"></div>
+        <div class="glow-spot spot-1"></div>
+        <div class="glow-spot spot-2"></div>
+
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text fade-up">
+                    <h1>نحوّل التحديات التقنية <br> <span>إلى فرص استراتيجية</span></h1>
+                    <p>
+                        في لينينس (LENIENCE)، نمكن المؤسسات من تحقيق الريادة في بيئة أعمال رقمية متسارعة. نقدم حلولاً تقنية مبتكرة، آمنة، وقابلة للتوسع، تحوّل التحديات المعقدة إلى فرص نمو مستدام.
+                    </p>
+                    <div style="display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; md:justify-content: start;">
+                        <a href="#services" class="btn-main">اكتشف حلولنا</a>
+                        <a href="#about" style="display: flex; align-items: center; gap: 10px; color: #fff; font-weight: 500;">
+                            <i class="fa-regular fa-circle-play" style="font-size: 30px; color: var(--text-gray);"></i> من نحن
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-card-container fade-up">
+                    <div class="hero-card">
+                        <div class="card-header">
+                            <div class="card-labels">
+                                <h3>Digital Excellence</h3>
+                                <span>System Integration & AI</span>
+                            </div>
+                            <i class="fa-solid fa-fingerprint fingerprint-icon"></i>
+                        </div>
+                        
+                        <div class="inner-cards">
+                            <div class="mini-card">
+                                <i class="fa-solid fa-brain"></i>
+                                <span>AI Solutions</span>
+                            </div>
+                            <div class="mini-card">
+                                <i class="fa-solid fa-network-wired"></i>
+                                <span>Integration</span>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <span><i class="fa-solid fa-check"></i> حلول آمنة</span>
+                            <span><i class="fa-solid fa-check"></i> قابلة للتوسع</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="about">
+        <div class="container">
+            <div class="section-header">
+                <h2>شريكك الاستراتيجي للتحول الرقمي</h2>
+                <p>انطلاقاً من المملكة العربية السعودية، نصنع مستقبلاً رقمياً أفضل.</p>
+            </div>
+            
+            <div class="about-container fade-up">
+                <div class="about-text">
+                    <h3 style="margin-bottom: 20px; color: var(--primary);">رؤيتنا ورسالتنا</h3>
+                    <p>
+                        نلتزم بأن تكون تقنياتنا أكثر من مجرد أدوات تشغيلية، بل عناصر تحول فعّال تعيد تشكيل طريقة عمل المؤسسات. نعمل كشريك استراتيجي موثوق، نوفر الخبرة والتقنيات التي تضمن لعملائنا الحفاظ على تنافسيتهم وتوسيع أثرهم في السوق.
+                    </p>
+                    <p>
+                        نحن نزيل عوائق تعدد الأنظمة من خلال حلول تكامل احترافية تربط بين مختلف الأنظمة لتشكيل بيئة عمل موحدة وأكثر ذكاءً.
+                    </p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <i class="fa-solid fa-rocket"></i>
+                        <h4>نمو</h4>
+                        <span style="color:#94a3b8">مستدام للأعمال</span>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <h4>أمان</h4>
+                        <span style="color:#94a3b8">وموثوقية عالية</span>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-users-gear"></i>
+                        <h4>خبرة</h4>
+                        <span style="color:#94a3b8">تغطي جميع المراحل</span>
+                    </div>
+                    <div class="stat-box">
+                        <i class="fa-solid fa-handshake"></i>
+                        <h4>شراكة</h4>
+                        <span style="color:#94a3b8">طويلة الأمد</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>خدماتنا المتكاملة</h2>
+                <p>منظومة شاملة تغطي كافة احتياجاتك الرقمية بدقة واحترافية.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card fade-up">
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fa-solid fa-network-wired"></i></div>
+                        <h3>تكامل الأنظمة (Integration)</h3>
+                        <p>نزيل العوائق بين الأنظمة لتشكيل بيئة عمل موحدة.</p>
+                        <ul class="service-list">
+                            <li>أنظمة تخطيط الموارد (ERP): توحيد العمليات.</li>
+                            <li>إدارة علاقات العملاء (CRM): دمج بيانات العملاء.</li>
+                            <li>تطوير واجهات API: قنوات اتصال آمنة.</li>
+                            <li>تحديث الأنظمة القديمة (Legacy Modernization).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card fade-up">
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fa-brands fa-cloudversify"></i></div>
+                        <h3>حلول البرمجيات (SaaS)</h3>
+                        <p>تطبيقات عالية الأداء دون بنية تحتية معقدة.</p>
+                        <ul class="service-list">
+                            <li>حلول SaaS مخصصة ومتعددة المستأجرين.</li>
+                            <li>ترحيل الأنظمة لبيئات سحابية آمنة.</li>
+                            <li>بناء منصات PaaS لتسريع التطوير.</li>
+                            <li>أنظمة اشتراكات وفوترة مرنة.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card fade-up">
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fa-solid fa-mobile-screen"></i></div>
+                        <h3>تطبيقات الجوال</h3>
+                        <p>تجارب استخدام سلسة عبر الأجهزة الذكية.</p>
+                        <ul class="service-list">
+                            <li>تطبيقات أصلية (Native) لـ Android و iOS.</li>
+                            <li>تطبيقات متعددة المنصات (Flutter/React Native).</li>
+                            <li>تصميم واجهات (UI/UX) عصرية وبديهية.</li>
+                            <li>دعم فني وصيانة دورية.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card fade-up">
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fa-solid fa-brain"></i></div>
+                        <h3>الذكاء الاصطناعي التوليدي</h3>
+                        <p>تحسين الإنتاجية وأتمتة المهام وتخصيص التجارب.</p>
+                        <ul class="service-list">
+                            <li>روبوتات محادثة ومساعدات افتراضية ذكية.</li>
+                            <li>دمج الذكاء الاصطناعي في العمليات التشغيلية.</li>
+                            <li>توليد المحتوى النصي والمرئي بكفاءة.</li>
+                            <li>أنظمة AI مسؤولة وأخلاقية.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card fade-up">
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fa-solid fa-database"></i></div>
+                        <h3>البيانات والتحليلات</h3>
+                        <p>تحويل البيانات لقيمة حقيقية لاتخاذ قرارات دقيقة.</p>
+                        <ul class="service-list">
+                            <li>تصميم لوحات ذكاء الأعمال (BI Dashboards).</li>
+                            <li>بناء مستودعات البيانات وعمليات ETL.</li>
+                            <li>نماذج التنبؤ باستخدام تعلم الآلة.</li>
+                            <li>حوكمة وأمن البيانات.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="service-card fade-up">
+                    <div class="service-content">
+                        <div class="service-icon"><i class="fa-solid fa-cart-shopping"></i></div>
+                        <h3>التجارة الإلكترونية</h3>
+                        <p>منصات متكاملة وعمليات بيع رقمية سلسة.</p>
+                        <ul class="service-list">
+                            <li>تطوير متاجر مخصصة وقابلة للتوسع.</li>
+                            <li>Shopify, Magento, WooCommerce.</li>
+                            <li>ربط بوابات الدفع وإدارة المخزون.</li>
+                            <li>تحسين SEO ومعدل التحويل.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding tech-section" id="tech">
+        <div class="container">
+            <div class="section-header">
+                <h2>القدرات التقنية</h2>
+                <p>أحدث التقنيات لضمان الجودة والمرونة.</p>
+            </div>
+            
+            <div class="tech-grid">
+                <div class="tech-card fade-up">
+                    <h4><i class="fa-solid fa-code"></i> Full-Stack Development</h4>
+                    <div class="tech-tags">
+                        <span class="tech-tag">.NET</span> <span class="tech-tag">Java</span>
+                        <span class="tech-tag">Python</span> <span class="tech-tag">Node.js</span>
+                        <span class="tech-tag">React.js</span> <span class="tech-tag">Vue.js</span>
+                        <span class="tech-tag">Microservices</span> <span class="tech-tag">SQL/NoSQL</span>
+                        <span class="tech-tag">REST APIs</span>
+                    </div>
+                </div>
+
+                <div class="tech-card fade-up">
+                    <h4><i class="fa-solid fa-cloud-arrow-up"></i> Cloud & DevOps</h4>
+                    <div class="tech-tags">
+                        <span class="tech-tag">AWS</span> <span class="tech-tag">Google Cloud</span>
+                        <span class="tech-tag">Docker</span> <span class="tech-tag">Kubernetes</span>
+                        <span class="tech-tag">CI/CD</span> <span class="tech-tag">DigitalOcean</span>
+                    </div>
+                </div>
+
+                <div class="tech-card fade-up">
+                    <h4><i class="fa-solid fa-mobile-button"></i> Mobile Apps</h4>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Swift (iOS)</span> <span class="tech-tag">Kotlin (Android)</span>
+                        <span class="tech-tag">Flutter</span> <span class="tech-tag">React Native</span>
+                    </div>
+                </div>
+
+                <div class="tech-card fade-up">
+                    <h4><i class="fa-solid fa-microchip"></i> AI & Machine Learning</h4>
+                    <div class="tech-tags">
+                        <span class="tech-tag">OpenAI</span> <span class="tech-tag">Gemini</span>
+                        <span class="tech-tag">TensorFlow</span> <span class="tech-tag">LangChain</span>
+                        <span class="tech-tag">Hugging Face</span> <span class="tech-tag">Low-Code</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding" id="why-us">
+        <div class="container">
+            <div class="section-header">
+                <h2>لماذا لينينس؟</h2>
+            </div>
+            <div class="features-wrapper">
+                <div class="feature-item fade-up">
+                    <i class="fa-regular fa-handshake"></i>
+                    <h4>شراكة استراتيجية</h4>
+                    <p>مبنية على الثقة.</p>
+                </div>
+                <div class="feature-item fade-up">
+                    <i class="fa-solid fa-award"></i>
+                    <h4>خبرة متقدمة</h4>
+                    <p>تغطي جميع المراحل.</p>
+                </div>
+                <div class="feature-item fade-up">
+                    <i class="fa-solid fa-maximize"></i>
+                    <h4>مرونة وقابلية للتوسع</h4>
+                    <p>حلول تتكيف مع الاحتياجات.</p>
+                </div>
+                <div class="feature-item fade-up">
+                    <i class="fa-solid fa-check-double"></i>
+                    <h4>الجودة والسعر العادل</h4>
+                    <p>التزام عميق بالمعايير.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding contact-section" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>تواصل معنا</h2>
+                <p>فريقنا في انتظار تواصلكم لتقديم الدعم.</p>
+            </div>
+            
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-info-card fade-up">
+                        <div class="icon-box"><i class="fa-solid fa-phone"></i></div>
+                        <div>
+                            <h5 style="color:#fff;">الهاتف</h5>
+                            <p style="margin:0; color:#94a3b8" dir="ltr">+966 11 235 1343</p>
+                            <small style="color:#64748b">الأحد - الخميس (9ص - 6م)</small>
+                        </div>
+                    </div>
+                    <div class="contact-info-card fade-up">
+                        <div class="icon-box" style="background:#25D366;"><i class="fa-brands fa-whatsapp"></i></div>
+                        <div>
+                            <h5 style="color:#fff;">واتساب</h5>
+                            <p style="margin:0; color:#94a3b8" dir="ltr">+966 50 331 3078</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card fade-up">
+                        <div class="icon-box" style="background:#EA4335;"><i class="fa-solid fa-envelope"></i></div>
+                        <div>
+                            <h5 style="color:#fff;">البريد الإلكتروني</h5>
+                            <p style="margin:0; color:#94a3b8">info@lenience.sa</p>
+                        </div>
+                    </div>
+                    <div class="contact-info-card fade-up">
+                        <div class="icon-box" style="background:#4285F4;"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <h5 style="color:#fff;">موقعنا</h5>
+                            <p style="margin:0; color:#94a3b8">الرياض 13321 - حي الصحافة</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="contact-form fade-up">
+                    <h3 style="margin-bottom:30px; color:#fff;">أرسل استفسارك</h3>
+                    <form>
+                        <input type="text" class="form-control" placeholder="الاسم الكامل">
+                        <input type="email" class="form-control" placeholder="البريد الإلكتروني">
+                        <input type="text" class="form-control" placeholder="رقم الجوال">
+                        <textarea class="form-control" rows="5" placeholder="تفاصيل المشروع..."></textarea>
+                        <button class="btn-main" style="width:100%; border:none; cursor:pointer;">إرسال الرسالة</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <h2 style="color:#fff; letter-spacing:2px; margin-bottom:10px;">LENIENCE</h2>
+            <p style="color:#64748b">جميع الحقوق محفوظة © 2026</p>
+            <p dir="ltr" style="color:#64748b">www.lenience.sa</p>
+        </div>
+    </footer>
+
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting){
+                    entry.target.classList.add('active');
+                }
+            });
+        });
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    </script>
+</body>
+</html>
